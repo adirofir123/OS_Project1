@@ -1,0 +1,19 @@
+SUBDIRS := Q1 Q2 Q3 Q4 Q5 Q6 Q7
+
+.PHONY: all clean
+
+all:
+	@echo "Building all questions..."
+	@for dir in $(SUBDIRS); do \
+		echo "➡️  Building $$dir"; \
+		$(MAKE) -C $$dir; \
+	done
+	@echo "Done building all."
+
+clean:
+	@echo "Cleaning all builds..."
+	@for dir in $(SUBDIRS); do \
+		echo "Cleaning $$dir"; \
+		$(MAKE) -C $$dir clean; \
+	done
+	@echo "Done cleaning all."
